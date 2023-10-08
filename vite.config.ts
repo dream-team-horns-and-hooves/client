@@ -11,6 +11,9 @@ export default defineConfig({
     jsxInject: `import { h, Fragment } from 'preact'`,
   },
   plugins: [preact()],
+  build: {
+    outDir: "docs",
+  },
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),
