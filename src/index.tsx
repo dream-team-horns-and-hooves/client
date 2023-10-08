@@ -1,14 +1,21 @@
-import { render } from 'preact';
-import { signal } from '@preact/signals';
-import { FileController } from '@dream-team-horns-and-hooves/core';
-
-import './style.css';
+import { render } from "preact";
+import "./style.css";
+import { signal } from "@preact/signals";
 
 const count = signal(0);
 
-export const App = () => {
-    return <div>App</div>;
-};
+export function App() {
+  return (
+    <div>
+      <section>Hello from ClipCraft client</section>
+      <button class="button" onClick={() => count.value++}>
+        {count}
+      </button>
+    </div>
+  );
+}
 
-render(<App />, document.getElementById('app')!);
-
+const root = document.getElementById("app");
+if (root) {
+  render(<App />, root);
+}
