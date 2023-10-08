@@ -10,6 +10,8 @@
         "lint": "eslint ."
     },
     "dependencies": {
+        "@dream-team-horns-and-hooves/core": "^0.2.1",
+        "@preact/signals": "^1.2.1",
         "preact": "^10.13.1"
     },
     "devDependencies": {

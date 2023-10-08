@@ -1,12 +1,14 @@
 import { render } from 'preact';
+import { signal } from '@preact/signals';
+import { FileController } from '@dream-team-horns-and-hooves/core';
+
 import './style.css';
 
-export function App() {
-    return (
-        <div>
-            <section>sdfsdfsf</section>
-        </div>
-    );
-}
+const count = signal(0);
 
-render(<App />, document.getElementById('app'));
+export const App = () => {
+    return <div>App</div>;
+};
+
+render(<App />, document.getElementById('app')!);
+
