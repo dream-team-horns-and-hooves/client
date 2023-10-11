@@ -1,8 +1,12 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
 #app {
   max-width: 1280px;
   margin: 0 auto;
   width: 100%;
-  text-align: center;
   height: 100%;
   min-height: 100vh;
 }
@@ -11,6 +15,7 @@
   #app {
     margin: 2rem;
   }
+
   section {
     margin-top: 5rem;
     grid-template-columns: 1fr;
@@ -23,11 +28,35 @@
     color: #ccc;
     background-color: #1a1a1a;
   }
+
   .resource {
     color: #ccc;
     background-color: #161616;
   }
+
   .resource:hover {
     border: 1px solid #bbb;
   }
+}
+
+.header {
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Nabla', cursive;
+  font-size: 120px;
+  line-height: normal;
+}
+
+.input-section {
+  padding: 16px;
+}
+
+.resources {
+  margin: 0;
+}
+
+.resources li {
+  padding: 4px 0;
 }

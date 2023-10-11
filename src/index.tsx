@@ -1,8 +1,10 @@
-import { render } from "preact";
-import { App } from "./components/App";
-import "./styles.css";
+import { render } from 'preact';
+import { App } from './components/App';
 
-const root = document.getElementById("app");
+import './styles.css';
+
+const root = document.getElementById('app');
+
 if (root) {
-  render(<App />, root);
+    render(<App />, root);
 }
