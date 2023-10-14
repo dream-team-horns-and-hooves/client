@@ -1,0 +1,80 @@
+.checkbox {
+	display: flex;
+	align-items: center;
+
+	max-width: max-content;
+
+	cursor: pointer;
+}
+
+.icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	box-sizing: border-box;
+
+	border-radius: 3px;
+
+	font-size: 0;
+	font-weight: normal;
+	font-style: normal;
+}
+
+/* в фокусе через Tab */
+.checkbox:not(.disabled):focus-within .icon {
+	border-color: var(--border-hover);
+}
+
+.checkbox.disabled {
+	cursor: auto;
+	pointer-events: none;
+
+	opacity: 0.5;
+}
+
+.checkboxRoot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	user-select: none;
+	width: 30px;
+	height: 30px;
+
+	border: 1px solid var(--gray-stroke);
+	border-radius: 3px;
+}
+
+.checkboxRoot.active {
+	background-color: var(--border-hover);
+}
+
+.label {
+	display: flex;
+
+	margin-left: 12px;
+	font-size: 16px;
+	color: white;
+}
+
+.checkboxInput {
+	position: absolute;
+	
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	
+	pointer-events: none;
+	
+	opacity: 0;
+	
+	border: 1px solid var(--gray-stroke);
+	border-radius: 8px;
+	appearance: auto;
+}
+
+
+.checkbox:hover .checkboxRoot {
+	border: 1px solid var(--border-hover);
+}

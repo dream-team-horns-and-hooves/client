@@ -12,9 +12,10 @@
   "dependencies": {
     "@dream-team-horns-and-hooves/core": "^0.2.3",
     "@preact/signals": "^1.2.1",
+    "classnames": "^2.3.2",
     "preact": "^10.13.1",
-    "react": "npm:@preact/compat",
-    "react-dom": "npm:@preact/compat"
+    "react": "@preact/compat",
+    "react-dom": "@preact/compat"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.5.0",
