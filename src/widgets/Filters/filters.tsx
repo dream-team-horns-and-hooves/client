@@ -1,6 +1,6 @@
-import {stubFilters} from "./stub";
-import classNames from "classnames";
+import cn from "classnames";
 import {useSignal} from "@preact/signals";
+import {stubFilters} from "./stub";
 
 import styles from "./styles.module.css";
 
@@ -15,7 +15,7 @@ export const Filters = () => {
           <div
             key={idx}
             style={{backgroundColor: i}}
-            className={classNames(styles.item, { [styles.checked]: chosen.value === (idx + 1) })}
+            className={cn(styles.item, { [styles.checked]: chosen.value === (idx + 1) })}
             onClick={() => chosen.value = idx + 1}
           ></div>
         ))}

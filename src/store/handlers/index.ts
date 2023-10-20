@@ -23,10 +23,15 @@ export const onDeleteFile = (files: Signal<File[]>, ids: Signal<string[]>) => ()
 };
 export const onCopyFile = (files: Signal<File[]>, ids: Signal<string[]>) => () => {
   const filesCopy: File[] = [];
+  const copyCount = ids.value.reduce((acc, item) => {
+    return acc + files.value.filter((val) => val.name.includes(item)).length
+  }, 0)
+
   files.value.forEach((val) => {
     if (ids.value.includes(val.name)) {
-      filesCopy.push(val);
+      filesCopy.push({...val, name: `Copy ${copyCount} ${val.name}`} as File);
     }
   });
+
   files.value = [...files.value, ...filesCopy];
 };

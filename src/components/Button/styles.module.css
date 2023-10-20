@@ -2,12 +2,13 @@
 .button {
     display: grid;
     grid-template-columns: auto auto;
-    align-items: center;
+    gap: 5px;
     justify-content: center;
     cursor: pointer;
     padding: 5px 11px;
+    align-items: center;
     width: 100%;
-    max-width: 100px;
+    max-width: 170px;
     min-width: 50px;
     border: 1px solid transparent;
     background-color: var(--primary);

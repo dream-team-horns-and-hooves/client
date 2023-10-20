@@ -5,7 +5,7 @@
     align-items: center;
     background-color: var(--backgroundSecondary);
     position: relative;
-    width: 300px;
+    max-width: 300px;
     max-height: 900px;
 }
 

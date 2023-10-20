@@ -4,6 +4,6 @@ export interface ButtonProps{
   className?: string
   size?: string
   disabled?: boolean
-  type?: 'base' | 'file'
+  alt: string
   onClick: (e: Event) => void
 }
