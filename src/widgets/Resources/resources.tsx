@@ -2,16 +2,39 @@ import { useCoreContext } from "@/store/globalState";
 import { List, Button, File } from "@/components";
 import { useSignal } from "@preact/signals";
 import cn from "classnames";
-import { onDeleteFile, onCopyFile, onImportFile } from "@/store/handlers";
-import deleteFile from '@/assets/delete-file.svg'
-import copyFile from '@/assets/copy-file.svg'
+import deleteFile from '@/assets/delete.svg'
+import copyFile from '@/assets/copy.svg'
 import importFile from '@/assets/add-file.svg'
+import {
+  deleteAllAudio,
+  getAllAudio,
+  createAudioNode,
+  playAudio,
+  onDeleteFile,
+  onCopyFile,
+  onImportFile
+} from "@/store/utils";
 
 import styles from "./styles.module.css";
 
 export const Resources = () => {
   const { resources, isAnyFileLoaded } = useCoreContext();
   const chosen = useSignal<string[]>([]);
+  const createAudio = () => resources.value.forEach((file) => createAudioNode(file))
+
+  if (resources.value.length) {
+    deleteAllAudio();
+    createAudio();
+    console.log(getAllAudio())
+  }
+
+  if (resources.value.length === 1) {
+    const player = playAudio(resources.value[0])
+
+    player.play()
+
+  }
+
 
   const onChooseItem = (e: Event) => {
     const el = e.target as HTMLInputElement;
@@ -31,7 +54,7 @@ export const Resources = () => {
       <div className={cn(styles.actions)}>
         <File onClick={onImportFile(resources)} icon={importFile} alt='import'/>
         <Button disabled={disabledBtn} onClick={onDeleteFile(resources, chosen)} icon={deleteFile} alt='delete'/>
-        <Button disabled={disabledBtn} onClick={onCopyFile(resources, chosen)} icon={copyFile} alt='copy'/>
+        <Button disabled={true} onClick={onCopyFile(resources, chosen)} icon={copyFile} alt='copy'/>
       </div>
     </div>
   );

@@ -4,18 +4,25 @@
 }
 
 .previewWrapper{
+    position: relative;
     background: var(--black);
 }
 
 .preview {
     width: 800px;
-    height: 400px;
+    height: 450px;
+}
+
+.play {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translate(-50%, 0);
 }
 
 .timelineWrapper{
     margin-top: 35px;
-    border: 2px solid #fff;
-    background: var(--backgroundPrimary);
+    background: transparent;
 }
 
 .wrapper{
@@ -29,28 +36,4 @@
     display: flex;
     background: var(--primary);
     justify-content: space-between;
-}
-
-
-.modalContent {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    grid-template-rows: auto auto;
-    align-items: center;
-    justify-items: center;
-}
-
-.modalTitle {
-    font-size: 32px;
-    font-weight: 400;
-    color: var(--black);
-}
-
-.modalBTN {
-    padding: 20px 30px;
-    width: 250px;
-    max-width: 400px;
-    font-size: 24px;
-    gap: 10px;
 }

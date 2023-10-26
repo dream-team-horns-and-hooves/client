@@ -9,7 +9,6 @@
     align-items: center;
     width: 100%;
     max-width: 170px;
-    min-width: 50px;
     border: 1px solid transparent;
     background-color: var(--primary);
     color: #000;
