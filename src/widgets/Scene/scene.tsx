@@ -9,7 +9,7 @@ import preview from '@/assets/preview.svg';
 
 import styles from "./styles.module.css";
 import {PlayButton} from "@/components/PlayButton";
-import {useState} from "preact/compat";
+import {useEffect, useRef, useState} from "preact/compat";
 import {Timeline} from "@/components/Timeline";
 
 const videoData = {
@@ -21,13 +21,25 @@ const videoData = {
   countChunks: 932
 }
 export const Scene = () => {
+  const init = useRef(false);
+  const ref = useRef<HTMLCanvasElement | null>(null);
+
+  const { media, resources} = useCoreContext();
   const [active, setActive] = useState(false)
   const togglePlayer = () => setActive(prev => !prev)
+
+  useEffect(() => {
+    if (ref.current && !init.current) {
+      const canvas = ref.current.transferControlToOffscreen();
+      media.initialization(canvas);
+      init.current = true;
+    }
+  }, [])
 
   return (
       <div className={styles.scene}>
         <div className={styles.previewWrapper}>
-          <canvas className={styles.preview} id="preview-canvas"/>
+          <canvas ref={ref} width={800} height={450} className={styles.preview} id="preview-canvas"/>
           <PlayButton className={styles.play} active={active} hide={false} onClick={togglePlayer}/>
         </div>
         <div className={styles.timelineWrapper}>

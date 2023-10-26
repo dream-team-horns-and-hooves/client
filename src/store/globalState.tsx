@@ -1,10 +1,12 @@
 import { ReadonlySignal, Signal, computed, signal } from "@preact/signals";
 import { createContext } from "preact";
 import { useContext } from "preact/hooks";
+import {MultimediaController} from "@dream-team-horns-and-hooves/core";
 
 type GlobalState = {
   resources: Signal<File[]>;
   isAnyFileLoaded: ReadonlySignal<boolean>;
+  media: MultimediaController;
 };
 
 const GlobalContext = createContext({} as GlobalState);
@@ -15,9 +17,11 @@ type Props = {
 function createAppState() {
   const resources = signal([]);
 
+  const media = new MultimediaController();
+
   const isAnyFileLoaded = computed(() => !!resources.value[0]);
 
-  return { resources, isAnyFileLoaded };
+  return { resources, isAnyFileLoaded, media };
 }
 
 export const GlobalState = ({ children }: Props) => {
