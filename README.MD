@@ -2,7 +2,7 @@
 
 The interface of ClipCraft, a browser video editor. It is built with Preact, Preact Signals and Vite.
 
-> The finished editor is [template-project](https://github.com/dream-team-horns-and-hooves/template-project). It includes this repository and the video engine from [core](https://github.com/dream-team-horns-and-hooves/core) as Git submodules.
+> The finished editor is [clip-craft](https://github.com/dream-team-horns-and-hooves/clip-craft). It includes this repository and the video engine from [core](https://github.com/dream-team-horns-and-hooves/core) as Git submodules.
 
 ## What is here
 
