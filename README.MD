@@ -39,4 +39,4 @@ npm run dev
 
 ## Team
 
-[SergeyKrasnolobov](https://github.com/SergeyKrasnolobov), [CptMerkury](https://github.com/CptMerkury), [BehemothOz](https://github.com/BehemothOz)
+[SergeyKrasnolobov](https://github.com/SergeyKrasnolobov), [CptMerkury](https://github.com/CptMerkury), [BehemothOz](https://github.com/BehemothOz), [Misinin](https://github.com/Misinin)
