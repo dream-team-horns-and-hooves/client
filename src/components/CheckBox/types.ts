@@ -1,6 +1,6 @@
 import { HTMLAttributes } from "preact/compat";
 
-export type CheckBoxProps = {
+export interface CheckBoxProps extends HTMLAttributes<HTMLInputElement>{
   checked?: boolean;
   id: string;
-} & HTMLAttributes<HTMLInputElement>;
+};

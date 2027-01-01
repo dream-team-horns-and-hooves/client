@@ -6,7 +6,8 @@
     "skipLibCheck": true,
     "esModuleInterop": false,
     "allowSyntheticDefaultImports": true,
-    "strict": true,
+    "strict": false,
+    "noImplicitAny": true,
     "forceConsistentCasingInFileNames": true,
     "module": "esnext",
     "moduleResolution": "node",
@@ -16,7 +17,9 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
 	"paths": {
-      "@/*": ["./src/*"],
+      "@client/*": ["./src/*"],
+      "@core/*": ["../core/src/core/*"],
+      "@/*": ["../core/src/*"],
       "react": ["./node_modules/preact/compat/"],
       "react-dom": ["./node_modules/preact/compat/"]
     }

@@ -1,21 +1,35 @@
-import { useCoreContext } from "@/store/globalState";
-import { List, Button, File } from "@/components";
-import { useSignal } from "@preact/signals";
+import React from "preact/compat";
 import cn from "classnames";
-import { onDeleteFile, onCopyFile, onImportFile } from "@/store/handlers";
-import deleteFile from '@/assets/delete-file.svg'
-import copyFile from '@/assets/copy-file.svg'
-import importFile from '@/assets/add-file.svg'
+
+import {useCoreContext} from "@client/store/globalState";
+import {List, Button, File} from "@client/components";
+import {useSignal} from "@preact/signals";
+import deleteFile from '@client/assets/delete.svg'
+import copyFile from '@client/assets/copy.svg'
+import importFile from '@client/assets/add-file.svg'
+import {
+  deleteAllAudio,
+  createAudioNode,
+  onDeleteFile,
+  onCopyFile,
+  onImportFile
+} from "@client/utils";
 
 import styles from "./styles.module.css";
 
 export const Resources = () => {
-  const { resources, isAnyFileLoaded } = useCoreContext();
+  const {resources, isAnyFileLoaded, media, focusedVideoId} = useCoreContext();
   const chosen = useSignal<string[]>([]);
+  const createAudio = () => resources.value.forEach((file) => createAudioNode(file))
+
+  if (resources.value.length) {
+    deleteAllAudio();
+    createAudio();
+  }
 
   const onChooseItem = (e: Event) => {
     const el = e.target as HTMLInputElement;
-    const { id } = el;
+    const {id} = el;
 
     chosen.value = chosen.value.includes(id) ? chosen.value.filter((el) => el !== id) : [...chosen.value, id];
   };
@@ -29,9 +43,12 @@ export const Resources = () => {
       )}
       <List resources={resources} chosen={chosen} onChoose={onChooseItem}/>
       <div className={cn(styles.actions)}>
-        <File onClick={onImportFile(resources)} icon={importFile} alt='import'/>
+        <File
+          onClick={onImportFile(resources, media, focusedVideoId, ['image/png', 'image/jpeg'])}
+          icon={importFile} alt='import'
+        />
         <Button disabled={disabledBtn} onClick={onDeleteFile(resources, chosen)} icon={deleteFile} alt='delete'/>
-        <Button disabled={disabledBtn} onClick={onCopyFile(resources, chosen)} icon={copyFile} alt='copy'/>
+        <Button disabled={true} onClick={onCopyFile(resources, chosen)} icon={copyFile} alt='copy'/>
       </div>
     </div>
   );

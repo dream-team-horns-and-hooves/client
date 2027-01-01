@@ -1,7 +1,7 @@
-import {type CheckBoxProps} from "./types";
-import IconDefault from "@/assets/check-icon.svg";
-import {forwardRef} from "preact/compat";
+import React, {forwardRef} from "preact/compat";
+import IconDefault from "@client/assets/check-icon.svg";
 
+import {type CheckBoxProps} from "./types";
 import styles from "./styles.module.css";
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckBoxProps>(
@@ -14,7 +14,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckBoxProps>(
     return (
       <label className={styles.container}>
         <input
-          type="checkbox"
+          type='checkbox'
           checked={checked}
           id={id}
           ref={ref}

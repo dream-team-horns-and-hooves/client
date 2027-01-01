@@ -1,27 +1,26 @@
 # ClipCraft Client
 
-An early interface prototype for ClipCraft, a browser video editor. It is built with Preact, Preact Signals and Vite.
+The interface of ClipCraft, a browser video editor. It is built with Preact, Preact Signals and Vite.
 
-> This is a prototype: it shows the layout but does not process video. The finished editor is in [template-project](https://github.com/dream-team-horns-and-hooves/template-project), and the video engine is in [core](https://github.com/dream-team-horns-and-hooves/core).
+> The finished editor is [template-project](https://github.com/dream-team-horns-and-hooves/template-project). It includes this repository and the video engine from [core](https://github.com/dream-team-horns-and-hooves/core) as Git submodules.
 
 ## What is here
 
-- The editor layout: resources, preview area, timeline placeholder and filters panel
-- A resource list where you can import, select, copy and delete files
-- Reusable components: button, checkbox, file picker, list and modal
-- Shared state built on Preact Signals
+- Resources: import and select video files
+- Preview area with playback and export controls
+- Timeline where you can seek, hide clips and place images over them
+- Filters panel
+- Reusable components: button, checkbox, file picker, image, list, modal, play button and timeline
 
 ## Getting started
 
-You need Node.js 18. The project depends on `@dream-team-horns-and-hooves/core` from GitHub Packages, which requires a [personal access token](https://github.com/settings/tokens) with the `read:packages` scope. Add it to the `.npmrc` file in your home directory, not to the one in this repository:
-
-```
-//npm.pkg.github.com/:_authToken=YOUR_TOKEN
-```
-
-Then run:
+You need Node.js 18 or newer and a browser with WebCodecs support, such as Chrome or Edge. The interface uses the source code of `core`, so clone both repositories into the same folder:
 
 ```bash
+git clone https://github.com/dream-team-horns-and-hooves/core.git
+git clone https://github.com/dream-team-horns-and-hooves/client.git
+npm install --prefix core
+cd client
 npm install
 npm run dev
 ```
@@ -34,7 +33,8 @@ npm run dev
 |---|---|
 | `src/widgets` | Resources, Scene and Filters panels |
 | `src/components` | Reusable interface components |
-| `src/store` | Shared state and file handlers |
+| `src/store` | Shared state and the connection to the engine |
+| `src/utils` | File import and timeline helpers |
 | `src/layouts`, `src/pages` | Page layout |
 
 ## Team

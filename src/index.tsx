@@ -1,7 +1,7 @@
-import { render } from 'preact';
-import { App } from './app';
+import React, { render } from 'preact/compat';
+import { App } from '@client/app';
 
-import '@/global/styles.css';
+import '@client/global/styles.css';
 
 const root = document.getElementById('app');
 

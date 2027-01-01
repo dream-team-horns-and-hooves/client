@@ -4,6 +4,9 @@ import preact from "@preact/preset-vite";
 
 // https://vitejs.dev/config/
 
+// The video engine is used as source code: clone the core repository next to this one
+const core = resolve(__dirname, "../core/src");
+
 export default defineConfig({
   esbuild: {
     jsxFactory: "h",
@@ -14,9 +17,16 @@ export default defineConfig({
   build: {
     outDir: "docs",
   },
+  server: {
+    fs: {
+      allow: [__dirname, core],
+    },
+  },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@client": resolve(__dirname, "src"),
+      "@core": resolve(core, "core"),
+      "@": core,
       react: "preact/compat",
       "react-dom": "preact/compat",
     },
